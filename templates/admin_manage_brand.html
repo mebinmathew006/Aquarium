@@ -1,0 +1,91 @@
+{% include 'adminheader.html'%}
+
+
+<!-- banner -->
+	<div class="pogoSlider" id="js-main-slider">
+		<div data-duration="2000" style="background-image:url(/static/images/b1.jpg);background-size: cover;height: 700px;padding-top: 200px">
+			<div>
+				<div class="container">
+				
+                    <center>
+	<form method="post">
+	{% if data['updatess'] %}
+	<h1 style="font-size: 40px;">Update Brand/Breed</h1>
+	<table class="table" style="font-size: 20px;width: 500px;">
+		<tr>
+			<th>Name</th>
+			<td><input type="text" name="bname" value="{{data['updatess'][0]['brand_name']}}" class="form-control" style="text-transform:capitalize;" autocomplete="off"></td>
+		</tr>
+		<tr>
+			<th>Description</th>
+			<td><input type="text" name="desc" value="{{data['updatess'][0]['brand_desc']}}" class="form-control" style="text-transform:capitalize;" autocomplete="off"></td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submits" value="submit" class="btn btn-primary"></td>
+		</tr>
+	</table>
+	{% else %}
+	<h1 style="font-size: 50px;">Add Brand/Breed</h1>
+	<table class="table" style="font-size: 20px;width: 500px;">
+	
+		<tr>
+			<th>Name</th>
+			<td><input type="text" name="bname" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>Description</th>
+			<td><input type="text" name="desc" class="form-control"></td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submit" value="submit" class="btn btn-success"></td>
+		</tr>
+	</table>
+	{% endif %}
+	</form>
+	</center>
+  </div>
+</div>   
+
+<div class="wrapper row3">
+  <main class="hoc container clear"> 
+    <!-- main body -->
+    <!-- ################################################################################################ -->
+    <section id="introblocks">
+    	 <ul class="nospace group btmspace-80 elements elements-four">
+    	 	<center>
+
+				</div>
+			</div>
+		</div>
+
+		</div>
+	<h1 style="color: black;font-size: 50px;">Brand/Breed Details</h1>
+	<table class="table" style="color: black;">
+			<th>Sl No</th>
+			<th>Name</th>
+			<th>Description</th>
+		</tr>
+	
+
+		{% for row in data['brand'] %}
+		<tr>
+			<td>{{loop.index}}</td>
+			<td>{{row['brand_name']}}</td>
+			<td>{{row['brand_desc']}}</td>
+			<td><a href="?action=update&bid={{row['brand_id']}}" class="btn btn-success">Update</a></td>
+			
+			{% if row ['brand_status']=="1" %}
+            <td><a class="btn btn-success" href="?action=inactive&bid={{row['brand_id']}}">InActive</a></td>
+			{% elif row ['brand_status']=="0"%}
+    			<td><a class="btn btn-success" href="?action=active&bid={{row['brand_id']}}">Active</a></td>
+   		{% endif %}
+
+		</tr>
+		{% endfor %}
+	</table>
+</ul>
+   </section>
+    </main>
+</div>
+</center>
+{% include "footer.html" %}
